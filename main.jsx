@@ -70,9 +70,9 @@ function GlassButton({box,select}){
   const rect=ref.current.getBoundingClientRect()
   ref.current.style.setProperty('--spot', (e.clientX-rect.left)/rect.width*100+'%')
  }
- return <button ref={ref} className="action" aria-label={(box.price?'Выбрать бокс «':'Оставить заявку «')+box.title+'»'}
+ return <button ref={ref} className="action" aria-label={(box.price?'Купить бокс «':'Оставить заявку «')+box.title+'»'}
  onPointerMove={track} onPointerLeave={()=>ref.current.style.removeProperty('--spot')}
- onClick={()=>select(box)}>{box.price?'Выбрать':'Записаться'}</button>
+ onClick={()=>select(box)}>{box.price?'Купить':'Записаться'}</button>
 }
 const audience=['Для тех, кто решил бросить пить с Нового года.', 'Для тех, кто пьёт, чтобы снять тревогу и напряжение.', 'Для тех, кто уже пробовал бросить пить, но срывался.', 'Для тех, чей близкий пьёт или употребляет наркотики и не может остановиться дома.']
 const captions=['Поезд в заснеженных горах','Катание на коньках в лунном свете','Снегири на ветке','Заснеженный дом с освещёнными окнами']
