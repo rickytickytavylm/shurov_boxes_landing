@@ -41,13 +41,13 @@ summary:after{content:'';border:solid #838388;border-width:0 2px 2px 0;width:9px
 details[open] summary:after{transform:rotate(225deg)}
 details p{max-width:760px;color:var(--muted);padding-bottom:26px}
 body:has(dialog[open]){overflow:hidden}
-dialog{border:none;border-radius:28px;padding:0;width:min(486px,94vw);max-height:90dvh;color:inherit;animation:show .24s ease-out}
+dialog{border:none;border-radius:28px;padding:0;width:min(486px,94vw);max-height:90dvh;color:inherit}
 dialog::backdrop{background:#10141c65;backdrop-filter:blur(8px)}
 .inside{padding:26px 22px;position:relative}
 .inside small{text-transform:none;letter-spacing:0;font:16px RG;color:var(--muted)}
 .inside h3{margin:25px 0 4px}
 .inside p{margin-bottom:16px}
-.cross{position:absolute;right:22px;top:15px;height:44px}
+
 @keyframes show{from{opacity:0;transform:translateY(12px)}}
 @media(max-width:980px){
 section{width:min(90%,490px)}
@@ -120,3 +120,15 @@ body{background:white}
  .rail .explain,.rail .fee{font-size:15px}
  .terms{font-size:15px;margin-top:19px}
 }
+dialog.loading{background:transparent;overflow:hidden;box-shadow:none;outline:none}
+.loading .inside{visibility:hidden;pointer-events:none}
+.loader{position:fixed;inset:0;margin:auto;width:68px;height:68px;padding:0;background:#ffffffed;color:#343439;box-shadow:0 6px 26px #14141e21;border-radius:20px;outline:none;-webkit-tap-highlight-color:transparent}
+.loader svg{animation:wheel .85s steps(10,end) infinite}
+@keyframes wheel{to{transform:rotate(360deg)}}
+dialog.ready,dialog.error{animation:show .22s cubic-bezier(.22,.75,.22,1);outline:none}
+.widget iframe{display:block}
+.cross{position:absolute;right:12px;top:12px;width:44px;height:44px;padding:0;background:transparent;color:#ededf0;appearance:none;-webkit-tap-highlight-color:transparent}
+.cross,.cross:focus,.cross:focus-visible{outline:none;box-shadow:none}
+.cross:hover,.cross:focus-visible{color:#d7d7dc}
+.cross:active{transform:scale(.92)}
+@media(prefers-reduced-motion:reduce){.loader svg{animation:wheel 1.5s steps(10,end) infinite!important}}

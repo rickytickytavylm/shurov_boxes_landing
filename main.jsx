@@ -12,13 +12,13 @@ const boxes=[
 const rub=n=>n.toLocaleString('ru-RU')+' ₽'
 const logo=<strong>Школа доктора Шурова</strong>
 const questions=[
- ['Когда начнутся встречи?', 'Группа стартует 13 января 2027 года. Все восемь встреч с психологом проходят онлайн, подключаться можно из дома. В праздники до начала группы вас поддержит Кира, ИИ-помощник школы.'],
- ['Чем отличаются три бокса?', 'В каждом есть групповая онлайн-реабилитация и поддержка Киры. Во втором добавлен курс по тревоге. В третьем вы сможете лично обсудить с психологом причины срывов и пройти курс «Новый старт».'],
+ ['Когда начнутся встречи?', 'Группа стартует 13 января 2027 года. Все восемь встреч с психологом проходят онлайн, подключаться можно из дома.'],
+ ['Чем отличаются три бокса?', 'В каждом есть групповая онлайн-реабилитация. Во втором добавлен курс по тревоге. В третьем вы сможете лично обсудить с психологом причины срывов и пройти курс «Новый старт».'],
  ['Можно ли оплатить частями?', 'Да, для всех трёх онлайн-боксов доступна оплата частями. Выбрать бокс по праздничной цене можно до 3 января 2027 года включительно.'],
  ['Что входит в бесплатное знакомство с центром?', 'Вы сможете поговорить с командой, посмотреть центр онлайн или вживую и узнать стоимость программы. Проживание и реабилитация оплачиваются отдельно, от 100 000 ₽ в месяц.']
 ]
 function breakdown(box){
- const rows=[['8 онлайн-встреч с психологом в группе',39990],['Поддержка Киры до начала группы',0],...(box.extras||[])]
+ const rows=[['8 онлайн-встреч с психологом в группе',39990],...(box.extras||[])]
  return {rows,total:rows.reduce((sum,[,price])=>sum+price,0)}
 }
 function Checkout({box,close}){
@@ -28,7 +28,12 @@ function Checkout({box,close}){
  useEffect(()=>{
   const el=slot.current,dialog=modal.current
   dialog.showModal()
-  const check=()=>{if(el.querySelector('iframe')?.getBoundingClientRect().height>40)set('ready')}
+  let settle
+  const sized=()=>el.querySelector('iframe')?.getBoundingClientRect().height>100
+  const check=()=>{
+   clearTimeout(settle)
+   if(sized())settle=setTimeout(()=>{if(sized())set('ready')},100)
+  }
   const observer=new ResizeObserver(check)
   observer.observe(el)
   const timer=setTimeout(()=>set(s=>s==='loading'?'error':s),25000)
@@ -41,19 +46,23 @@ function Checkout({box,close}){
   }
   script.onerror=()=>set('error')
   el.append(script)
-  return ()=>{clearTimeout(timer);observer.disconnect();dialog.close()}
+  return ()=>{clearTimeout(settle);clearTimeout(timer);observer.disconnect();dialog.close()}
  },[box])
- return <dialog ref={modal} onCancel={close} aria-labelledby="selection" onClick={e=>{if(e.target===modal.current)close()}}><div className="inside">
- <button className="cross" aria-label="Закрыть" onClick={close}>Закрыть</button>
+ return <dialog className={state} ref={modal} onCancel={close} aria-label={box.title} onClick={e=>{if(e.target===modal.current)close()}}>
+ {state==='loading'&&<button type="button" className="loader" aria-label="Отменить загрузку" onClick={close}>
+ <svg role="status" aria-label="Загрузка формы" width="36" height="36" viewBox="0 0 36 36">
+ {Array.from({length:10},(_,i)=><path key={i} d="M18 3V9" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round" opacity={0.14+i*.095} transform={'rotate('+i*36+' 18 18)'}/>)}
+ </svg></button>}
+ <div className="inside" aria-hidden={state==='loading'}>
+ <button className="cross" aria-label="Закрыть" onClick={close}><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M8 8l8 8m0-8-8 8" stroke="#525259" strokeWidth="1.75" strokeLinecap="round"/></svg></button>
  <small>{box.price?'Оформление бокса':'Знакомство с центром'}</small><h3 id="selection">{box.title}</h3>
  <p>{box.price?rub(box.price):'Бесплатно'}</p>
  {box.price>0&&<dl className="receipt">
  {rows.map(([name,price])=><div key={name}><dt>{name}</dt><dd>{price?rub(price):'Бесплатно'}</dd></div>)}
  <div><dt>По отдельности</dt><dd>{rub(total)}</dd></div>
  </dl>}
- {state==='loading'&&<p role="status">Загружаем форму…</p>}
  {state==='error'&&<p role="alert">Форма не загрузилась. <a href={'https://tvoi-shag.online/pl/lite/widget/widget?id='+box.widget} target="_blank" rel="noreferrer">Открыть отдельно</a></p>}
- <div ref={slot}/></div></dialog>
+ <div ref={slot} className="widget"/></div></dialog>
 }
 function GlassButton({box,select}){
  const ref=useRef(null)
@@ -82,7 +91,6 @@ function Offer({box,i,select}){
  const {total,rows}=breakdown(box)
  const items=paid?[
   ['Групповая онлайн-реабилитация',rows[0][1],'8 встреч с психологом. Подключайтесь из дома с 13 января.'],
-  ['Поддержка Киры',0,'В праздники до старта группы можно писать Кире, ИИ-помощнику школы.'],
   ...box.extras.map(([name,price])=>[name,price,descriptions[name]])
  ]:familyItems
  return <article className={'offer tone'+i} id={paid?undefined:'family'} aria-label={box.title}>
