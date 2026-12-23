@@ -72,8 +72,8 @@ dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:26px 26px 0 0;pad
 .preview:after{content:'';background:linear-gradient(transparent 51%,#08050b11 60%,#08050bd1)}
 .byline{position:absolute;z-index:1;bottom:0;left:0;right:0;padding:5%;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .byline b{display:block;font-size:clamp(21px,2.1vw,32px);line-height:1.05;letter-spacing:-.025em;font-weight:500}
-.byline p{margin-top:7px;font-size:18px}
-.byline s{opacity:.79;font-size:.85em;margin-left:6px}
+.byline p{margin-top:7px;font-size:clamp(19px,1.7vw,25px);font-weight:600;letter-spacing:-.01em}
+.byline s{opacity:.79;font-size:.62em;font-weight:400;margin-left:8px}
 .action{min-height:46px;padding:12px 24px;font-size:17px}
 .action:hover{background:#fff5;transform:scale(1.035)}
 .action:active{transform:scale(.94)}
@@ -101,7 +101,7 @@ body{background:white}
 .rail dd{margin:0}
 .rail .fee{grid-area:1/1;font-size:16px;line-height:23px;font-variant-numeric:tabular-nums}
 .rail .explain{font-size:16px;line-height:1.36;margin-top:5px}
-.terms{grid-area:terms;margin-top:24px;font-size:16px}
+.terms{grid-area:terms;margin-top:24px;font-size:19px}
 .terms b{color:var(--accent);font-weight:500}
 .terms p+p{margin-top:8px}
 @media(min-width:981px){.offer:nth-of-type(even){grid-template-columns:53% 41%;grid-template-areas:'art info' 'art list' 'art terms'}}
@@ -113,13 +113,13 @@ body{background:white}
  .info h3{font-size:clamp(25px,6.65vw,32px)}
  .preview{margin-top:20px;aspect-ratio:4/3;border-radius:22px}
  .byline b{font-size:clamp(18px,5.1vw,24px)}
- .byline p{font-size:15px;margin-top:5px}
+ .byline p{font-size:17px;margin-top:5px}
  .action{padding:10px 16px;font-size:15px;min-height:44px}
  .rail{--column:76px;margin-top:25px}
  .rail dt,.rail .explain{padding-left:16px}
  .rail dt{font-size:18px}
  .rail .explain,.rail .fee{font-size:15px}
- .terms{font-size:15px;margin-top:19px}
+ .terms{font-size:16px;margin-top:19px}
 }
 dialog.loading{background:transparent;overflow:hidden;box-shadow:none;outline:none}
 .loading .inside{visibility:hidden;pointer-events:none}
