@@ -104,6 +104,7 @@ body{background:white}
 .terms{grid-area:terms;margin-top:24px;font-size:16px}
 .terms b{color:var(--accent);font-weight:500}
 .terms p+p{margin-top:8px}
+@media(min-width:981px){.offer:nth-of-type(even){grid-template-columns:53% 41%;grid-template-areas:'art info' 'art list' 'art terms'}}
 .faq{padding-top:32px}
 @media(max-width:980px){
  .showcase{width:min(90%,560px)}
